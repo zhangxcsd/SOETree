@@ -1,0 +1,42 @@
+from sqlalchemy import Column, String, Integer, SmallInteger, DateTime, Numeric
+from database import Base
+
+
+class OrgHierarchy(Base):
+    __tablename__ = "DIM_ORG_HIERARCHY"
+
+    hier_uuid = Column(String(32), primary_key=True)
+    stat_year = Column(Integer, nullable=False)
+    entity_id = Column(String(50), nullable=False)
+    entity_fullname = Column(String(500))
+    enterprise_category = Column(String(50))
+    is_listed = Column(String(2))
+    is_consolidated = Column(String(2))
+    is_overseas = Column(String(10))
+    is_shell = Column(String(2))
+    has_dormant = Column(String(2))
+    has_proxy_holding = Column(String(2))
+    is_spv = Column(String(2))
+    group1_id = Column(String(50))
+    group1_fullname = Column(String(500))
+    group1_shortname = Column(String(50))
+    invest_parent_name = Column(String(500))
+    invest_parent_id = Column(String(50))
+    rel_to_invest_parent = Column(String(50))
+    equity_ratio_to_parent = Column(Numeric(10, 4))
+    equity_level_national = Column(Integer)
+    prov_equity_level = Column(Integer)
+    invest_sort_order = Column(Integer)
+    invest_status = Column(SmallInteger, nullable=False, default=1)
+    mgmt_parent_id = Column(String(50))
+    mgmt_parent_name = Column(String(500))
+    mgmt_sort_order = Column(Integer)
+    mgmt_level_national = Column(Integer)
+    prov_mgmt_level = Column(Integer)
+    mgmt_status = Column(SmallInteger, nullable=False, default=1)
+    main_business = Column(String(1000))
+    data_source = Column(String(50), nullable=False, default="产权登记数据")
+    is_manually_verified = Column(String(2), default="否")
+    bz = Column(String(500))
+    batch_time = Column(DateTime)
+    update_time = Column(DateTime)

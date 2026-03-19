@@ -1,0 +1,41 @@
+from sqlalchemy import Column, String, Integer, Date, DateTime, Numeric
+from database import Base
+
+
+class EquityEntity(Base):
+    __tablename__ = "DIM_EQUITY_ENTITY"
+
+    entity_uuid = Column(String(32), primary_key=True)
+    stat_year = Column(Integer, nullable=False)
+    entity_id = Column(String(50), nullable=False)
+    entity_fullname = Column(String(500), nullable=False)
+    nat_invest_corp_name = Column(String(500))
+    nat_invest_corp_id = Column(String(50))
+    main_investor_name = Column(String(500))
+    main_investor_id = Column(String(50))
+    enterprise_category = Column(String(50))
+    org_form = Column(String(50))
+    main_industry = Column(String(100))
+    currency = Column(String(20))
+    reg_capital_orig = Column(Numeric(20, 4))
+    reg_capital_cny = Column(Numeric(20, 4))
+    equity_level = Column(Integer)
+    mgmt_level = Column(Integer)
+    reg_date = Column(Date)
+    rel_to_nat_invest_corp = Column(String(50))
+    is_listed = Column(String(2))
+    is_consolidated = Column(String(2))
+    has_dormant = Column(String(2))
+    is_shell = Column(String(2))
+    has_proxy_holding = Column(String(2))
+    is_spv = Column(String(2))
+    reg_purpose = Column(String(500))
+    sasac_name = Column(String(200))
+    rel_to_sasac = Column(String(200))
+    is_overseas = Column(String(10))
+    is_overseas_to_domestic = Column(String(2))
+    reg_location = Column(String(500))
+    total_paid_capital_cny = Column(Numeric(20, 4))
+    total_paid_capital_orig = Column(Numeric(20, 4))
+    source_system = Column(String(50), default="产权登记数据")
+    update_time = Column(DateTime)
